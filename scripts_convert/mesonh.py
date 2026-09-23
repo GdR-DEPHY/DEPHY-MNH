@@ -35,7 +35,7 @@ exseg_LES = {
   "NAM_DYNn"   : { "XTSTEP"     : "5.",
                    "XT4DIFU"    : "900.",
                    "CPRESOPT"   : "'ZRESI'",     }, # parallel CRESI
-  "NAM_TURBn"  : { "XIMPL"      : "1.",
+  "NAM_TURBn"  : { "XIMPL"      : "0.",
                    "CTURBLEN"   : "'DEAR'",
                    "CTURBDIM"   : "'3DIM'",     },
   #"NAM_PARAM_RADn"  : { "XDTRAD"        : "1.",

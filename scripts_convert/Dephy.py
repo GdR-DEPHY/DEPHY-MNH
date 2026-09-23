@@ -28,7 +28,7 @@ import os
 
 # To add a case to the database, add its name to one of the lists:
 listCaseMoistShCv = ["ARMCU", "BOMEX", "SANDU", "RICO", "SCMS", "FIRE", "BOTANY","CASS"] # moist shallow conv
-listCaseDCv       = ["LBA", "AMMA", "KB2006", "EUROCS", "CIRRUS"]         # deep conv
+listCaseDCv       = ["LBA", "AMMA", "KB2006", "EUROCS", "CIRRUS", "GOAMAZON"]         # deep conv
 listCaseStable    = ["GABLS1", "GABLS4"]                        # stable
 listCaseDryShCv   = ["AYOTTE", "IHOP", "BLLAST", "MOSAI"]       # dry shallow conv
 
