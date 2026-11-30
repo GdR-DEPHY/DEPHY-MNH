@@ -13,6 +13,7 @@ license-files = ["COPYING"]
 'dmnh_output_coarse_grain' = "dephymnh.cli:output_coarse_grain"
 'dmnh_output_convert_000'  = "dephymnh.cli:output_convert_000"
 'dmnh_namelist_create'     = "dephymnh.cli:namelist_create"
+'dmnh_version'             = "dephymnh.cli:print_mnh_version"
 
 # also keep old script name for now
 'convert_MNH571_to_DEPHY'  = "dephymnh.cli:output_convert_000"
