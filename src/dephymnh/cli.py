@@ -5,6 +5,12 @@ dephymnh command line client
 import argparse
 import os
 
+def print_mnh_version():
+  """
+  Print MNH version compatible with tool
+  """
+  print("MNH-5-7-1")
+
 def namelist_create():
   """
   Create MNH namelists from DMNH file
