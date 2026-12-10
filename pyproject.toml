@@ -19,4 +19,4 @@ license-files = ["COPYING"]
 'convert_MNH571_to_DEPHY'  = "dephymnh.cli:output_convert_000"
 
 [tool.setuptools]
-script-files = ["bin/dmnh_run_scm_case", "bin/dmnh_version"]
+script-files = ["bin/dmnh_run_scm_case"]
