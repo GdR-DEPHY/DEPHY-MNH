@@ -77,7 +77,7 @@ def create(parser):
   ngrid_x     = args.L
   htexplo     = args.P
   max_seg_len = int(args.t)
-  xalzbot     = args.Z
+  xalzbot     = float(args.Z) if args.Z is not None else args.Z
   read_zorog  = args.z
   deac_edkf   = args.e
   radi_ecmw   = args.r
@@ -200,13 +200,16 @@ def create(parser):
   
   ## output files 
   ## each seg lasts at most max_seg_len hours (default 4h ; option -t) 
-  print('max_seg_len',max_seg_len)
+  log(INFO, 'max_seg_len: '+str(max_seg_len), verbosity)
   cas.setup_outputs(verbosity, max_seg_dur = max_seg_len)
   
   ####################
   # SETUP AND WRITE DATA INTO NAMELISTS
-  
+  log(INFO, 'setup and write data', verbosity)
+
   ## initialize namelist PRE_IDEA
+  log(INFO, 'PRE IDEA Config', verbosity)
+
   preid = Config(casename, "PRE", sim_mode)
   preid.set_domain_grid(cas)
   preid.set_ini_filenames(cas)
@@ -230,11 +233,16 @@ def create(parser):
   preid.write("%s/conf_PRE_IDEA_%s_%s.nam"%(output_dir, 
       cas.name, sim_mode))
   
+  # syntax in htexplo file, coma-separated values
+  # first line = param names, 
+  # other lines = simu_name, param_values
+  # one line per PPE member
   if htexplo is not None:
     import numpy as np
+    log(INFO, 'mode htexplo', verbosity)
     save_preid = Config(casename, "PRE", sim_mode)
     save_preid.copy_config_from(preid)
-    dat = np.genfromtxt(htexplo, dtype=str)
+    dat = np.genfromtxt(htexplo, dtype=str, delimiter=",")
     param_names = dat[0][1:]
     for d in dat[1:]: # loop on PPE members 
       # reset preid from saved control
@@ -246,6 +254,8 @@ def create(parser):
           cas.name, sim_mode, simu_name))
   
   ## initialize namelist EXSEG
+  log(INFO, 'EXSEG Config', verbosity)
+  
   exseg = Config(casename, "EXS", sim_mode)
   exseg.set_name(cas)
   exseg.set_ini_filenames(cas)
@@ -324,13 +334,14 @@ def create(parser):
         i, cas.name, sim_mode))
     if sim_mode == "SCM" : break # only do 00 in SCM mode
   
-  # syntax in htexplo file
+  # syntax in htexplo file, coma-separated values
   # first line = param names, 
   # other lines = simu_name, param_values
   # one line per PPE member
   if htexplo is not None:
+    log(INFO, 'mode htexplo', verbosity)
     import numpy as np
-    dat = np.genfromtxt(htexplo, dtype=str)
+    dat = np.genfromtxt(htexplo, dtype=str, delimiter=",")
     param_names = dat[0][1:]
     for d in dat[1:]: # loop on PPE members 
       # reset exseg from saved control
