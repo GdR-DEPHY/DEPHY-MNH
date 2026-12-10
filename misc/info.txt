@@ -11,6 +11,10 @@ contient toutes les namelists
 casename=ARMCU/....
 
 
+Attention BESOIN DE MODIFIER LE PAS DE TEMPS POUR AVOIR PLUTOT 1s en LES
+Attention 
+
+
 OPTIONS pour le convert.py:
 = = = = = = = = = = = = = =
 add_opt_arg("-s", "Subcase name",           "subcasename", "REF")
@@ -34,6 +38,12 @@ add_opt_swt("-B", "3D budgets instead of 1D")# switch
 add_opt_swt("-R", "deactivate rain")         # switch
 add_opt_swt("-r", "RM17 instead of BL89")         # switch
 add_opt_swt("-p", "modif precips Catherine")
+LES qui restent a faire pour papier SCM
+python3 convert.py -c IHOP -s REF -v 2 -m LES -i ../../DEPHY-SCM-PAPER  -o output_namelists
+python3 convert.py -c BOMEX -s REF -v 2 -m LES -i ../../DEPHY-SCM-PAPER  -o output_namelists
+python3 convert.py -c RICO -s REF -v 2 -m LES -i ../../DEPHY-SCM-PAPER  -o output_namelists
+python3 convert.py -c FIRE -s REF -v 2 -m LES -i ../../DEPHY-SCM-PAPER  -o output_namelists
+python3 convert.py -c FIRE -s REF -v 2 -m LES -i ../../DEPHY-SCM-PAPER  -o output_namelists
 
 Pour Quentin
 Deja envoyé: (mais a refaire pour avoir BLL89 par defaut)
@@ -43,6 +53,14 @@ python3 convert.py -c BOMEX -s MESONH -v 2 -m SCM -i ../../DEPHY-SCM -o output_n
 python3 convert.py -c FIRE -s MESONH -v 2 -m SCM -i ../../DEPHY-SCM -o output_namelists -S ECUME6
 python3 convert.py -c FIRE -s MESONH -v 2 -m SCM -K -i ../../DEPHY-SCM -o output_namelists -S ECUME6 # pour avoir KHKO
 python3 convert.py -c GABLS1 -s MESONH -v 2 -m SCM -i ../../DEPHY-SCM  -o output_namelists
+
+POUR FIRE:
+python3 convert.py -c FIRE -s MESONH -v 2 -m SCM -i ../../DEPHY-SCM -o output_namelists
+python3 convert.py -c FIRE -s MESONH -v 2 -m LES -x 20 -L 256 -i ../../DEPHY-SCM -o output_namelists
+
+POUR GOAMAZON
+python3 convert.py -c GOAMAZON -s SINGLE -v 2 -m SCM -I -i ../../DEPHY-SCM -g ../grilles/grille_dcv.txt -o output_namelists
+python3 convert.py -c GOAMAZON -s SINGLE -v 2 -m LES -I -i ../../DEPHY-SCM -g ../grilles/grille_dcv.txt -o output_namelists
 
 New:
 python3 convert.py -c IHOP -s REF -v 2 -m SCM -l RM17 -i ../../DEPHY-SCM  -o output_namelists # RM17 IHOP
@@ -57,13 +75,12 @@ python3 convert.py -c AYOTTE -s 24SC -v 2 -L 512 -m LES -i ../../DEPHY-SCM  -g .
 python3 convert.py -c AYOTTE -s 24SC -v 2 -x 10 -m LES -i ../../DEPHY-SCM  -g ../grilles/grille_dry.txt # res 10m
 python3 convert.py -c AYOTTE -s 24SC -v 2 -x 10 -m LES -i ../../DEPHY-SCM  -g ../grilles/grille_dry_hr.txt # res 10m +grille hr
 
-
-python3 convert.py -c AYOTTE -s 00SC -v 2 -m LES -i ../../DEPHY-SCM  -o output_namelists
-python3 convert.py -c AYOTTE -s 00WC -v 2 -m LES -i ../../DEPHY-SCM  -o output_namelists
-python3 convert.py -c AYOTTE -s 03SC -v 2 -m LES -i ../../DEPHY-SCM  -o output_namelists
-python3 convert.py -c AYOTTE -s 05SC -v 2 -m LES -i ../../DEPHY-SCM  -o output_namelists
-python3 convert.py -c AYOTTE -s 05WC -v 2 -m LES -i ../../DEPHY-SCM  -o output_namelists
-python3 convert.py -c AYOTTE -s 24SC -v 2 -m LES -i ../../DEPHY-SCM  -o output_namelists
+finalement cas de ref choisi hr
+python3 convert.py -c AYOTTE -s 00SC -v 2 -x 10 -m LES -i ../../DEPHY-SCM  -o output_namelists -g ../grilles/grille_dry_hr.txt
+python3 convert.py -c AYOTTE -s 00WC -v 2 -x 10 -m LES -i ../../DEPHY-SCM  -o output_namelists -g ../grilles/grille_dry_hr.txt
+python3 convert.py -c AYOTTE -s 03SC -v 2 -x 10 -m LES -i ../../DEPHY-SCM  -o output_namelists -g ../grilles/grille_dry_hr.txt
+python3 convert.py -c AYOTTE -s 05SC -v 2 -x 10 -m LES -i ../../DEPHY-SCM  -o output_namelists -g ../grilles/grille_dry_hr.txt
+python3 convert.py -c AYOTTE -s 05WC -v 2 -x 10 -m LES -i ../../DEPHY-SCM  -o output_namelists -g ../grilles/grille_dry_hr.txt
 
 python3 convert.py -c AYOTTE -s 05SC -v 2 -m SCM -i ../../DEPHY-SCM  -o output_namelists
 python3 convert.py -c AYOTTE -s 05WC -v 2 -m SCM -i ../../DEPHY-SCM  -o output_namelists

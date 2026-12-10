@@ -24,6 +24,7 @@ CasesOutputs = {
   "AYOTTE":{"spinup":4, "hourhf" : [6]},
   "IHOP":{"spinup":4, "hourhf" : [6]},
   "BLLAST":{"spinup":4, "hourhf" : [6]},
+  "GOAMAZON":{"spinup":1, "hourhf" : [6]},
   "MOSAI":base_cas,
   "CIRRUS": base_cas,
 }
